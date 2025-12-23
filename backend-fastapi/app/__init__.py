@@ -1,1 +1,0 @@
-# Ocana Turistica Backend - FastAPI

@@ -1,183 +1,252 @@
-# 🗺️ Ocana Turistica
+# 🗺️ Ocaña Turística
 
-Aplicación móvil de turismo con funcionalidades de geolocalización, rutas, contenido de usuarios y notificaciones push.
+Aplicación móvil de turismo para descubrir lugares, eventos y experiencias en Ocaña, Colombia.
 
 ## 📋 Descripción
 
-Aplicación desarrollada para ofrecer experiencias turísticas personalizadas con:
+Sistema completo de turismo con funcionalidades de:
 - 🗺️ **Geolocalización**: Google Maps SDK + Places API
-- 📍 **Rutas y direcciones**: Integración con Google Directions API
-- 👥 **Contenido de usuarios**: Sistema de autenticación y moderación
-- 🔔 **Notificaciones**: Firebase Cloud Messaging
-- 📱 **Offline-first**: Room database para funcionamiento sin internet
-- 🚀 **Escalable**: API diseñada para crecimiento futuro
+- 📍 **Descubrimiento**: Búsqueda y exploración de lugares turísticos
+- 👥 **Contenido de usuarios**: Sistema de reseñas y calificaciones
+- 🔔 **Eventos**: Eventos turísticos y actividades
+- 📱 **Offline-first**: Funcionamiento sin internet
+- 🚀 **Escalable**: Arquitectura lista para crecimiento
 
 ## 🏗️ Arquitectura
 
-### Frontend
-- **Tecnología**: Kotlin + Jetpack Compose
-- **Base de datos local**: Room
-- **Networking**: Retrofit + OkHttp
-- **Dependency Injection**: Hilt
+### 📱 Frontend - Flutter
+- **Tecnología**: Flutter + Dart
+- **Arquitectura**: Clean Architecture + BLoC
+- **Estado**: flutter_bloc
+- **Networking**: Dio + Retrofit
+- **DI**: GetIt
 - **Maps**: Google Maps SDK
-- **Notificaciones**: Firebase Cloud Messaging
+- **Storage**: Hive + SharedPreferences
 
-### Backend
-
-#### Opción 1: Spring Boot (Recomendado) ⭐
+### 🔧 Backend - Spring Boot
 - **Tecnología**: Java 17 + Spring Boot 3.2
 - **Base de datos**: PostgreSQL
 - **Seguridad**: Spring Security + JWT
-- **Notificaciones**: Firebase Admin SDK
-
-#### Opción 2: FastAPI (Alternativa)
-- **Tecnología**: Python 3.11+ + FastAPI
-- **Base de datos**: PostgreSQL
-- **ORM**: SQLAlchemy
-- **Seguridad**: JWT con python-jose
+- **ORM**: JPA/Hibernate
+- **API**: RESTful
 
 ## 📁 Estructura del Proyecto
 
 ```
 Helados_Mauricio/
-├── app/                          # Frontend Android
-│   ├── src/main/java/com/example/ocana_turistica/
-│   │   ├── config/              # Configuración (API, etc.)
-│   │   ├── data/                # Data layer (Room, API)
-│   │   ├── domain/              # Domain layer (models, use cases)
-│   │   ├── ui/                  # UI layer (Compose screens)
-│   │   └── di/                  # Dependency Injection (Hilt)
-│   └── build.gradle.kts
+├── backend/                          # Backend Spring Boot
+│   └── src/main/java/com/ocana/turistica/
+│       ├── config/                   # Configuraciones (Security, CORS)
+│       ├── controller/               # REST Controllers
+│       ├── service/                  # Business Logic
+│       ├── repository/               # Data Access (JPA)
+│       ├── model/                    # Entities (User, TouristSpot, etc.)
+│       ├── dto/                      # Data Transfer Objects
+│       ├── security/                 # Security Config
+│       ├── exception/                # Exception Handling
+│       └── util/                     # Utilities
 │
-├── backend-springboot/          # Backend Spring Boot
-│   ├── src/main/java/com/ocana/turistica/
-│   │   ├── config/              # Configuraciones
-│   │   ├── controller/          # REST Controllers
-│   │   ├── service/             # Business Logic
-│   │   ├── repository/          # Data Access
-│   │   ├── model/               # Entities
-│   │   └── security/            # Security Config
-│   └── pom.xml
+├── frontend/                         # Frontend Flutter
+│   └── lib/
+│       ├── config/                   # App configuration
+│       ├── core/                     # Core utilities
+│       ├── data/                     # Data layer
+│       ├── domain/                   # Domain layer
+│       ├── presentation/             # UI layer (BLoC + Pages)
+│       └── injection_container.dart  # Dependency Injection
 │
-├── backend-fastapi/             # Backend FastAPI (Alternativa)
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── config.py
-│   │   ├── models/              # SQLAlchemy Models
-│   │   ├── schemas/             # Pydantic Schemas
-│   │   ├── routers/             # API Routes
-│   │   └── services/            # Business Logic
-│   └── requirements.txt
-│
-└── SETUP.md                     # Guía de configuración detallada
+└── _archive/                         # Previous implementations
+    ├── app-android-native/           # Android nativo (archived)
+    └── backend-fastapi/              # FastAPI (archived)
 ```
 
 ## 🚀 Inicio Rápido
 
 ### Prerrequisitos
 
-- **Frontend**: Android Studio Hedgehog (2023.1.1+), JDK 17
-- **Backend Spring Boot**: Java 17, Maven 3.6+, PostgreSQL 14+
-- **Backend FastAPI**: Python 3.11+, PostgreSQL 14+
+- **Backend**: JDK 17+, Maven 3.6+, PostgreSQL 14+
+- **Frontend**: Flutter SDK 3.0+, Dart 3.0+
+- **Otros**: Google Maps API Key
 
-### Configuración Rápida
+### 1️⃣ Configurar Backend
 
-1. **Clonar repositorio** (si aplica)
+```bash
+cd backend
 
-2. **Configurar Backend:**
-   ```bash
-   # Spring Boot
-   cd backend-springboot
-   mvn spring-boot:run
-   
-   # O FastAPI
-   cd backend-fastapi
-   python -m venv venv
-   venv\Scripts\activate  # Windows
-   pip install -r requirements.txt
-   uvicorn app.main:app --reload
-   ```
+# Configurar base de datos en application.properties
+# src/main/resources/application.properties
 
-3. **Configurar Frontend:**
-   - Abrir proyecto en Android Studio
-   - Configurar `MAPS_API_KEY` en `local.properties`
-   - Ejecutar app (Shift + F10)
+# Ejecutar
+mvn spring-boot:run
 
-📖 **Para configuración detallada, ver [SETUP.md](SETUP.md)**
+# API disponible en http://localhost:8080/api/v1
+```
 
-## 🛠️ Tecnologías Utilizadas
+### 2️⃣ Configurar Frontend
 
-### Frontend
-- Kotlin 2.0.21
-- Jetpack Compose
-- Room Database
-- Retrofit
-- Hilt
-- Google Maps SDK
-- Firebase Cloud Messaging
-- Coroutines & Flow
+```bash
+cd frontend
 
-### Backend (Spring Boot)
-- Spring Boot 3.2.0
-- Spring Security
-- Spring Data JPA
-- PostgreSQL
-- JWT
-- Firebase Admin SDK
+# Instalar dependencias
+flutter pub get
 
-### Backend (FastAPI)
-- FastAPI 0.104.1
-- SQLAlchemy
-- PostgreSQL
-- Pydantic
-- python-jose
-- Firebase Admin SDK
+# Generar código
+flutter pub run build_runner build --delete-conflicting-outputs
+
+# Configurar Google Maps API Key (ver frontend/README.md)
+
+# Ejecutar
+flutter run
+```
+
+## 🔑 Configuración
+
+### Backend (application.properties)
+
+```properties
+# Database
+spring.datasource.url=jdbc:postgresql://localhost:5432/ocana_turistica
+spring.datasource.username=tu_usuario
+spring.datasource.password=tu_password
+
+# JWT
+jwt.secret=tu_secret_key
+jwt.expiration=86400000
+
+# CORS
+cors.allowed-origins=http://localhost:3000,http://localhost:8100
+```
+
+### Frontend (lib/config/constants/api_constants.dart)
+
+```dart
+static const String baseUrl = 'http://localhost:8080/api/v1';
+```
 
 ## 📱 Características Principales
 
-- ✅ Autenticación de usuarios
-- ✅ Búsqueda de lugares turísticos
-- ✅ Visualización en mapa
-- ✅ Rutas y direcciones
-- ✅ Contenido generado por usuarios
-- ✅ Moderación de contenido
-- ✅ Notificaciones push
-- ✅ Funcionamiento offline
-- ✅ Sincronización de datos
+### ✅ Implementado
+- Estructura completa del proyecto
+- Modelos de datos (Backend)
+- Clean Architecture (Frontend)
+- Configuración de seguridad básica
+- Sistema de autenticación base
 
-## 🔧 Desarrollo
+### 🚧 Por Implementar
+- Endpoints completos del backend
+- Integración completa Flutter-Backend
+- Google Maps integration
+- Sistema de reseñas
+- Eventos turísticos
+- Sistema de favoritos
+- Notificaciones push
+- Tests unitarios y de integración
+
+## 🗄️ Modelo de Datos
+
+### Entidades Principales
+
+- **User**: Usuarios del sistema (turistas, admins, moderadores)
+- **TouristSpot**: Lugares turísticos (nombre, ubicación, imágenes, rating)
+- **Category**: Categorías de lugares (restaurantes, museos, parques, etc.)
+- **Review**: Reseñas de usuarios (rating, comentario, imágenes)
+- **Event**: Eventos turísticos (nombre, fecha, ubicación)
+- **Favorite**: Lugares favoritos de usuarios
+
+## 🔐 Seguridad
+
+- JWT tokens para autenticación
+- Password hashing con BCrypt
+- CORS configurado
+- Roles de usuario (USER, MODERATOR, ADMIN)
+- Validación de entrada
+
+## 🧪 Testing
 
 ### Backend
-
-**Spring Boot:**
 ```bash
-cd backend-springboot
-mvn spring-boot:run
-# API disponible en http://localhost:8000/api/v1
-```
-
-**FastAPI:**
-```bash
-cd backend-fastapi
-uvicorn app.main:app --reload
-# API disponible en http://localhost:8000
-# Docs en http://localhost:8000/docs
+cd backend
+mvn test
 ```
 
 ### Frontend
+```bash
+cd frontend
+flutter test
+```
 
-1. Abrir en Android Studio
-2. Sincronizar Gradle
-3. Ejecutar en emulador o dispositivo físico
+## 📦 Build & Deploy
 
-## 📝 Licencia
+### Backend
+```bash
+cd backend
+mvn clean package
+java -jar target/ocana-turistica-1.0.0.jar
+```
+
+### Frontend
+```bash
+cd frontend
+
+# Android
+flutter build apk --release
+
+# iOS
+flutter build ios --release
+```
+
+## 📚 Documentación Adicional
+
+- [Backend README](backend/README.md) - Documentación del backend
+- [Frontend README](frontend/README.md) - Documentación del frontend
+- [SETUP.md](SETUP.md) - Guía de configuración detallada
+- [PROYECTO.md](PROYECTO.md) - Especificación del proyecto
+
+## 🔄 Migraciones Realizadas
+
+### v2.0.0 - Reestructuración del Proyecto
+- ✅ Migrado de Android nativo a Flutter
+- ✅ Eliminado backend FastAPI (se mantiene solo Spring Boot)
+- ✅ Reorganizada estructura de carpetas
+- ✅ Implementada Clean Architecture en Flutter
+- ✅ Expandida estructura del backend Spring Boot
+
+## 🤝 Contribución
+
+1. Crear rama feature: `git checkout -b feature/nueva-funcionalidad`
+2. Hacer commit: `git commit -m 'Agregar nueva funcionalidad'`
+3. Push: `git push origin feature/nueva-funcionalidad`
+4. Crear Pull Request
+
+## 📝 Changelog
+
+### [2.0.0] - 2024-12-23
+- Migración completa a Flutter
+- Consolidación del backend (solo Spring Boot)
+- Nueva estructura de proyecto
+- Implementación de Clean Architecture
+
+### [1.0.0] - 2024-12-19
+- Versión inicial con Android nativo
+- Backends Spring Boot y FastAPI
+
+## 📞 Soporte
+
+Para preguntas o problemas, consultar:
+- Documentación del backend: `backend/README.md`
+- Documentación del frontend: `frontend/README.md`
+- Issues del repositorio
+
+## 📄 Licencia
 
 Este proyecto es privado.
 
 ## 👥 Equipo
 
-Desarrollado para Ocana Turistica.
+Desarrollado para Ocaña Turística.
 
 ---
 
-**Nota**: Este proyecto está en desarrollo activo. Consulta [SETUP.md](SETUP.md) para la guía completa de configuración.
+**Última actualización**: Diciembre 2024
+**Versión**: 2.0.0
+**Estado**: En desarrollo activo
