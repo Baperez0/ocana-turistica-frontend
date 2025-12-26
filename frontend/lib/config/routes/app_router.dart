@@ -52,15 +52,15 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => const ProfilePage(),
         );
-      case '/tourist-spots':
+      case RouteNames.touristSpots:
         return MaterialPageRoute(
           builder: (_) => const TouristSpotsListPage(),
         );
-      case '/hotels':
+      case RouteNames.hotels:
         return MaterialPageRoute(
           builder: (_) => const HotelsPage(),
         );
-      case '/restaurants':
+      case RouteNames.restaurants:
         return MaterialPageRoute(
           builder: (_) => const RestaurantsPage(),
         );
