@@ -4,7 +4,10 @@
       "Bash(tree:*)",
       "Bash(flutter --version:*)",
       "Bash(find:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(git add:*)"
     ]
   }
 }

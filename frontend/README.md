@@ -2,6 +2,11 @@
 
 Aplicación móvil de turismo desarrollada con Flutter.
 
+> **📚 Documentación Adicional**:
+> - [QUICK_START.md](../QUICK_START.md) - Guía rápida para ejecutar la app
+> - [IMPLEMENTATION_SUMMARY.md](../IMPLEMENTATION_SUMMARY.md) - Resumen técnico de implementación
+> - [IMAGES_SETUP.md](../IMAGES_SETUP.md) - Configuración de imágenes
+
 ## 📱 Características
 
 - Autenticación de usuarios (login/registro)
