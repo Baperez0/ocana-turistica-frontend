@@ -41,9 +41,15 @@ Thumbs.db
 
 # IDE
 .vscode/
+.idea/workspace.xml
+.idea/deploymentTargetSelector.xml
+.idea/caches/
 *.swp
 *.swo
 *~
+
+# Claude Code
+.claude/settings.local.json
 
 # Environment variables
 .env
