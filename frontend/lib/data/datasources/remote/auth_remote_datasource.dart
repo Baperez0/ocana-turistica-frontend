@@ -23,8 +23,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
-  AuthRemoteDataSourceImpl(this.apiClient, {SharedPreferences? sharedPreferences})
-      : sharedPreferences = sharedPreferences ?? SharedPreferences.getInstance() as SharedPreferences;
+  AuthRemoteDataSourceImpl(this.apiClient, this.sharedPreferences);
 
   @override
   Future<(User, String)> login(String email, String password) async {

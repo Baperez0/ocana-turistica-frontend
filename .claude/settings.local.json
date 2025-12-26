@@ -7,7 +7,16 @@
       "Bash(cat:*)",
       "Bash(ls:*)",
       "Bash(flutter analyze:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(for file in PROYECTO.md SETUP.md CLEANUP_SUMMARY.md QUICK_START.md IMPLEMENTATION_SUMMARY.md IMAGES_SETUP.md backend/README.md frontend/README.md)",
+      "Bash(do if [ -f \"$file\" ])",
+      "Bash(then echo \"✓ $file\")",
+      "Bash(else echo \"✗ FALTA: $file\")",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(git push:*)",
+      "Bash(findstr:*)"
     ]
   }
 }
