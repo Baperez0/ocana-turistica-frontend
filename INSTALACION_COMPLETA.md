@@ -200,7 +200,7 @@ spring.datasource.username=postgres
 spring.datasource.password=TU_CONTRASEÑA_AQUI  # ← Cambiar por tu contraseña de PostgreSQL
 
 # JWT Configuration (CAMBIAR EN PRODUCCIÓN)
-jwt.secret=***REMOVED***
+jwt.secret=${JWT_SECRET}
 jwt.expiration=86400000  # 24 horas en milisegundos
 ```
 
